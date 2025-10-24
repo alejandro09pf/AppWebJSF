@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Carrito de Compras JSF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        h1 {
+            color: #1a202c;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .menu-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .menu-card-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .menu-card h2 {
+            color: #1a202c;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .menu-card p {
+            color: #718096;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        .menu-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .menu-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .info-banner {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+        .info-banner p {
+            color: #7d6608;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .cart-badge {
+            background: #e53e3e;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🛒</div>
+            <h1>Sistema de Carrito</h1>
+            <p class="subtitle">Gestiona tus productos fácilmente</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-card-icon">➕</div>
+                <h2>Agregar Producto</h2>
+                <p>Añade nuevos productos al carrito</p>
+                <h:link outcome="agregar" styleClass="menu-link">Ir a Agregar</h:link>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-icon">🛍️</div>
+                <h2>Ver Carrito</h2>
+                <p>Gestiona los productos del carrito</p>
+                <h:link outcome="carrito" styleClass="menu-link">Ir al Carrito</h:link>
+                <h:panelGroup rendered="#{not carritoBean.carritoVacio}">
+                    <div class="cart-badge">#{carritoBean.totalProductos} producto(s)</div>
+                </h:panelGroup>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <p><strong>Proyecto JSF Académico</strong> - Sistema básico de gestión de carrito sin base de datos. Los datos se almacenan en sesión.</p>
+        </div>
+    </div>
+</h:body>
+</html>
